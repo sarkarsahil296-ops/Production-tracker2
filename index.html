@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Production Tracker</title>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#282c38">
+  <meta name="theme-color" content="#282c38">
+</head>
+<body>
+  <main class="container">
+    <header class="topbar">
+      <div class="brand">
+        <h1>Production Tracker</h1>
+        <p>Employee monthly production management</p>
+      </div>
+      <div class="top-right">
+        <div class="status">● LOCAL DATA SAVING</div>
+        <div class="menu-wrap">
+          <button id="menuBtn" class="menu-btn" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+          <div id="menu" class="menu" hidden>
+            <div class="menu-title">Production management</div>
+            <button data-act="viewMonth">View full month record</button>
+            
+            
+            
+            
+            <div class="menu-title">Employee change</div>
+            <button data-act="switchEmp">Switch employee</button>
+            
+            <button data-act="photoMenu">Employee photo</button>
+            
+            
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="employee-card">
+      <div class="avatar" id="avatar" role="button" tabindex="0" title="Add employee photo">E</div>
+      <div class="employee-info">
+        <input id="employeeName" placeholder="Employee Name" aria-label="Employee name">
+        <input id="machineNo" placeholder="Machine Number" aria-label="Machine number">
+      </div>
+      <div class="month-box">
+        <label for="month">SELECT MONTH</label>
+        <input type="month" id="month">
+      </div>
+      <article class="summary-card inam-card">
+        <div class="label">TOTAL INAM</div>
+        <h2 id="summaryInam">₹0</h2>
+      </article>
+    </section>
+
+    <section class="summary">
+      <article class="summary-card">
+        <div class="label">TOTAL PRODUCTION</div>
+        <h2 id="summaryProduction">0</h2>
+        <div class="sub" id="totalDaysLabel">0 working days</div>
+      </article>
+    </section>
+
+    <section class="card">
+      <div class="card-heading">
+        <div>
+          <h2>Daily Production Entry</h2>
+          <p>Add your daily production record</p>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="date">Date</label>
+          <div class="date-row"><button type="button" class="step" id="datePrev" aria-label="Previous day">‹</button><input type="date" id="date"><button type="button" class="step" id="dateNext" aria-label="Next day">›</button></div>
+        </div>
+        <div class="field">
+          <label for="production">Production Count</label>
+          <input type="number" id="production" inputmode="numeric" placeholder="e.g. 344" min="100" max="999" step="1">
+        </div>
+        <div class="field">
+          <label for="inam">Calculated Inam</label>
+          <input type="number" id="inam" readonly placeholder="0">
+        </div>
+      </div>
+
+      <div class="preview" id="preview" aria-live="polite">
+        Inam calculation: Enter production count
+      </div>
+      <div class="entry-note" id="entryNote" hidden></div>
+      <button class="add-btn" id="saveButton" type="button">+ ADD PRODUCTION</button>
+    </section>
+
+    <section class="card" id="monthlyCard">
+      <div class="card-heading">
+        <div>
+          <h2>Monthly Production Record</h2>
+          <p id="monthlyInfo">Your daily production history</p>
+        </div>
+        <button type="button" class="close-btn" id="monthlyClose">✕ Close</button>
+      </div>
+
+      <div class="panel-tools"><button type="button" id="monthExport">Export CSV</button><button type="button" id="monthBackup">Backup &amp; restore</button><button type="button" id="monthlyClear" class="danger">Clear month</button></div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Production</th>
+              <th>Inam</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody">
+            <tr><td colspan="4" class="empty">No records available</td></tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td>TOTAL</td>
+              <td id="totalProduction">0</td>
+              <td id="totalInam">0</td>
+              <td id="totalDays">0 days</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+
+    <footer class="footer">PRODUCTION TRACKER · MONTHLY EMPLOYEE RECORD</footer>
+  </main>
+
+  <input type="file" id="photoFile" accept="image/*" hidden>
+  <input type="file" id="restoreFile" accept=".json,application/json" hidden>
+  <div id="sheet" class="sheet" hidden><div class="sheet-box"><div class="sheet-head"><h3></h3><button id="sheetClose" type="button" aria-label="Close">✕</button></div><div class="sheet-body"></div></div></div>
+  <div id="toast" class="toast" hidden><span></span><button type="button"></button></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
