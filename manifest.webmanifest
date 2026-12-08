@@ -1,6 +1,6 @@
 {
- "name": "Production Tracker",
- "short_name": "Tracker",
+ "name": "Production Inam Tracker",
+ "short_name": "Inam",
  "start_url": "./index.html",
  "display": "standalone",
  "background_color": "#f4f5f7",
